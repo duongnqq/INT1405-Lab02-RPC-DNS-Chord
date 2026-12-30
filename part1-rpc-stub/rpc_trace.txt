@@ -11,7 +11,7 @@
   [Client Stub] 1. Goi thu tuc tu xa: add(i=15, j=27)
   [Client Stub] 2. Marshal (int32, int32 [Big-Endian]) -> 17 bytes: 00 00 00 0d 37 47 b3 30 01 00 00 00 0f 00 00 00 1b
   [Client Stub] 3. Gui request qua TCP -> 127.0.0.1:50051
-  [Server Stub] 4. Nhan 17 bytes tu 127.0.0.1:65061 | iface=0x3747b330 | opcode=1
+  [Server Stub] 4. Nhan 17 bytes tu 127.0.0.1:49671 | iface=0x3747b330 | opcode=1
   [Server Stub] 5. Unmarshal add -> i=15, j=27
   [Server Stub] 6. Ket qua ham local add -> 42
   [Client Stub] 7. Nhan reply (13 bytes): 00 00 00 09 37 47 b3 30 01 00 00 00 2a
@@ -22,7 +22,7 @@
   [Client Stub] 1. Goi thu tuc: pack_payload(x=b'A', y=3.5, z=[10, 20, 30, 40, 50]) [Big-Endian '!']
   [Client Stub] 2. Marshal (char, float32, int32[5] [Big-Endian '!']) -> 34 bytes: 00 00 00 1e 37 47 b3 30 02 41 40 60 00 00 00 00 00 0a 00 00 00 14 00 00 00 1e 00 00 00 28 00 00 00 32
   [Client Stub] 3. Gui request qua TCP -> 127.0.0.1:50051
-  [Server Stub] 4. Nhan 34 bytes tu 127.0.0.1:65062 | iface=0x3747b330 | opcode=2
+  [Server Stub] 4. Nhan 34 bytes tu 127.0.0.1:49672 | iface=0x3747b330 | opcode=2
   [Server Stub] 5. Unmarshal pack_payload -> x=b'A', y=3.5000, z=[10, 20, 30, 40, 50]
   [Server Stub] 6. Ket qua ham local pack_payload (sum z) -> 150
   [Client Stub] 7. Nhan reply (13 bytes): 00 00 00 09 37 47 b3 30 02 00 00 00 96
@@ -33,7 +33,7 @@
   [Client Stub] 1. Goi thu tuc: message(sender='N23DCCN150', text='Xin chao RPC!')
   [Client Stub] 2. Marshal (len+utf8, len+utf8) -> 40 bytes: 00 00 00 24 37 47 b3 30 03 00 00 00 0a 4e 32 33 44 43 43 4e 31 35 30 00 00 00 0d 58 69 6e 20 63 68 61 6f 20 52 50 43 21
   [Client Stub] 3. Gui request qua TCP -> 127.0.0.1:50051
-  [Server Stub] 4. Nhan 40 bytes tu 127.0.0.1:65063 | iface=0x3747b330 | opcode=3
+  [Server Stub] 4. Nhan 40 bytes tu 127.0.0.1:49673 | iface=0x3747b330 | opcode=3
   [Server Stub] 5. Unmarshal message -> sender='N23DCCN150', text='Xin chao RPC!'
   [Server Stub] 6. Ket qua ham local message -> 'ACK from server: da nhan tin tu N23DCCN150 -> "Xin chao RPC!"'
   [Client Stub] 7. Nhan reply (74 bytes): 00 00 00 46 37 47 b3 30 03 00 00 00 3d 41 43 4b 20 66 72 6f 6d 20 73 65 72 76 65 72 3a 20 64 61 20 6e 68 61 6e 20 74 69 6e 20 74 75 20 4e 32 33 44 43 43 4e 31 35 30 20 2d 3e 20 22 58 69 6e 20 63 68 61 6f 20 52 50 43 21 22
@@ -44,7 +44,7 @@
   [Client Stub] 1. Goi thu tuc: pack_payload(x=b'A', y=3.5, z=[1, 2, 3, 4, 5]) [Little-Endian '<' (SAI DAC TA)]
   [Client Stub] 2. Marshal (char, float32, int32[5] [Little-Endian '<' (SAI DAC TA)]) -> 34 bytes: 00 00 00 1e 37 47 b3 30 02 41 00 00 60 40 01 00 00 00 02 00 00 00 03 00 00 00 04 00 00 00 05 00 00 00
   [Client Stub] 3. Gui request qua TCP -> 127.0.0.1:50051
-  [Server Stub] 4. Nhan 34 bytes tu 127.0.0.1:65064 | iface=0x3747b330 | opcode=2
+  [Server Stub] 4. Nhan 34 bytes tu 127.0.0.1:49674 | iface=0x3747b330 | opcode=2
   [Server Stub] 5. Unmarshal pack_payload -> x=b'A', y=0.0000, z=[16777216, 33554432, 50331648, 67108864, 83886080]
   [Server Stub] 6. Ket qua ham local pack_payload (sum z) -> 251658240
   [Client Stub] 7. Nhan reply (13 bytes): 00 00 00 09 37 47 b3 30 02 0f 00 00 00
