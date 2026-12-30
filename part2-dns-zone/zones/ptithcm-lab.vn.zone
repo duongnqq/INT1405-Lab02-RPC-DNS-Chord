@@ -1,0 +1,29 @@
+; =====================================================================
+; INT1405 - Lab 02: Authoritative Zone (ptithcm-lab.vn.) chuan BIND
+; Chua day du Resource Records: SOA, NS, A, CNAME
+; Dia chi IP thu nghiem theo RFC 5737 (203.0.113.0/24)
+; =====================================================================
+$ORIGIN ptithcm-lab.vn.
+$TTL 600
+
+@           IN  SOA    ns1.ptithcm-lab.vn. admin.ptithcm-lab.vn. (
+                       2026123001 ; serial
+                       3600       ; refresh
+                       600        ; retry
+                       604800     ; expire
+                       300 )      ; minimum TTL
+
+; Name Server records (NS)
+@           IN  NS     ns1.ptithcm-lab.vn.
+@           IN  NS     ns2.ptithcm-lab.vn.
+
+; Address records (A)
+ns1         IN  A      198.51.100.10
+ns2         IN  A      198.51.100.11
+www         IN  A      203.0.113.10
+api         IN  A      203.0.113.20
+lms         IN  A      203.0.113.30
+
+; Canonical Name records (CNAME)
+portal      IN  CNAME  www.ptithcm-lab.vn.
+courses     IN  CNAME  lms.ptithcm-lab.vn.

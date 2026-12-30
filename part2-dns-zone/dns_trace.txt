@@ -1,0 +1,83 @@
+================================================================
+ INT1405 LAB 02 - PART 2: DNS HIERARCHICAL ZONE & RESOLUTION
+ Sinh vien: Nguyen Quoc Duong | MSSV: N23DCCN150
+================================================================
+
+[1] Da nap thanh cong cac file zone chuan BIND (SOA, NS, A, CNAME):
+  - Root Server (.)                  @ 127.0.0.1:15300 | 5 records (A, NS, SOA)
+  - TLD Server (vn.)                 @ 127.0.0.1:15301 | 5 records (A, NS, SOA)
+  - Authoritative (ptithcm-lab.vn.)  @ 127.0.0.1:15302 | 10 records (A, CNAME, NS, SOA)
+
+--- Test 1: Iterative Resolution (RD=0) cho portal.ptithcm-lab.vn (CNAME -> A) ---
+  [Hop 1] Query portal.ptithcm-lab.vn. A (RD=0) -> Root Server (.) (127.0.0.1:15300)
+           <- Referral: vn. NS ns1.vn. (Glue A: 192.0.2.53)
+  [Hop 2] Query portal.ptithcm-lab.vn. A (RD=0) -> TLD Server (vn.) (127.0.0.1:15301)
+           <- Referral: ptithcm-lab.vn. NS ns1.ptithcm-lab.vn. (Glue A: 198.51.100.10)
+  [Hop 3] Query portal.ptithcm-lab.vn. A (RD=0) -> Authoritative (ptithcm-lab.vn.) (127.0.0.1:15302)
+           <- Answer (AA=1, TTL=600): portal.ptithcm-lab.vn. CNAME www.ptithcm-lab.vn.
+           -> Theo doi CNAME: portal.ptithcm-lab.vn. -> www.ptithcm-lab.vn.
+  [Hop 4] Query www.ptithcm-lab.vn. A (RD=0) -> Root Server (.) (127.0.0.1:15300)
+           <- Referral: vn. NS ns1.vn. (Glue A: 192.0.2.53)
+  [Hop 5] Query www.ptithcm-lab.vn. A (RD=0) -> TLD Server (vn.) (127.0.0.1:15301)
+           <- Referral: ptithcm-lab.vn. NS ns1.ptithcm-lab.vn. (Glue A: 198.51.100.10)
+  [Hop 6] Query www.ptithcm-lab.vn. A (RD=0) -> Authoritative (ptithcm-lab.vn.) (127.0.0.1:15302)
+           <- Answer (AA=1, TTL=600): www.ptithcm-lab.vn. A 203.0.113.10
+=> KET QUA: NOERROR, IP cuoi = 203.0.113.10, client thuc hien 6 truy van [PASS]
+
+--- Test 2: Recursive Resolution (RD=1, Cold Cache) qua Local Resolver ---
+  [Client] Gui 1 truy van duy nhat (RD=1) -> Local Resolver (127.0.0.1:15303)
+      [Hop 1] Query portal.ptithcm-lab.vn. A (RD=0) -> Root Server (.) (127.0.0.1:15300)
+               <- Referral: vn. NS ns1.vn. (Glue A: 192.0.2.53)
+      [Hop 2] Query portal.ptithcm-lab.vn. A (RD=0) -> TLD Server (vn.) (127.0.0.1:15301)
+               <- Referral: ptithcm-lab.vn. NS ns1.ptithcm-lab.vn. (Glue A: 198.51.100.10)
+      [Hop 3] Query portal.ptithcm-lab.vn. A (RD=0) -> Authoritative (ptithcm-lab.vn.) (127.0.0.1:15302)
+               <- Answer (AA=1, TTL=600): portal.ptithcm-lab.vn. CNAME www.ptithcm-lab.vn.
+               -> Theo doi CNAME: portal.ptithcm-lab.vn. -> www.ptithcm-lab.vn.
+      [Hop 4] Query www.ptithcm-lab.vn. A (RD=0) -> Root Server (.) (127.0.0.1:15300)
+               <- Referral: vn. NS ns1.vn. (Glue A: 192.0.2.53)
+      [Hop 5] Query www.ptithcm-lab.vn. A (RD=0) -> TLD Server (vn.) (127.0.0.1:15301)
+               <- Referral: ptithcm-lab.vn. NS ns1.ptithcm-lab.vn. (Glue A: 198.51.100.10)
+      [Hop 6] Query www.ptithcm-lab.vn. A (RD=0) -> Authoritative (ptithcm-lab.vn.) (127.0.0.1:15302)
+               <- Answer (AA=1, TTL=600): www.ptithcm-lab.vn. A 203.0.113.10
+  [Client] <- Nhan ket qua sau 6 truy van upstream (cache_hit=False, TTL=600s): 203.0.113.10 [PASS]
+
+--- Test 3: Recursive Resolution (RD=1, Warm Cache) - Truy van lap lai ---
+  [Client] Gui lai 1 truy van (RD=1) -> Local Resolver (127.0.0.1:15303)
+  [Client] <- CACHE HIT! 0 truy van upstream (TTL con lai=599s): 203.0.113.10 [PASS]
+
+--- Test 4: Kiem chung ban ghi NS, SOA, A va NXDOMAIN ---
+  [Hop 1] Query ptithcm-lab.vn. NS (RD=0) -> Root Server (.) (127.0.0.1:15300)
+           <- Referral: vn. NS ns1.vn. (Glue A: 192.0.2.53)
+  [Hop 2] Query ptithcm-lab.vn. NS (RD=0) -> TLD Server (vn.) (127.0.0.1:15301)
+           <- Referral: ptithcm-lab.vn. NS ns1.ptithcm-lab.vn. (Glue A: 198.51.100.10)
+  [Hop 3] Query ptithcm-lab.vn. NS (RD=0) -> Authoritative (ptithcm-lab.vn.) (127.0.0.1:15302)
+           <- Answer (AA=1, TTL=600): ptithcm-lab.vn. NS ns1.ptithcm-lab.vn.
+  => ptithcm-lab.vn [NS] -> NOERROR (3 hops): NS ns1.ptithcm-lab.vn., NS ns2.ptithcm-lab.vn.
+
+  [Hop 1] Query ptithcm-lab.vn. SOA (RD=0) -> Root Server (.) (127.0.0.1:15300)
+           <- Referral: vn. NS ns1.vn. (Glue A: 192.0.2.53)
+  [Hop 2] Query ptithcm-lab.vn. SOA (RD=0) -> TLD Server (vn.) (127.0.0.1:15301)
+           <- Referral: ptithcm-lab.vn. NS ns1.ptithcm-lab.vn. (Glue A: 198.51.100.10)
+  [Hop 3] Query ptithcm-lab.vn. SOA (RD=0) -> Authoritative (ptithcm-lab.vn.) (127.0.0.1:15302)
+           <- Answer (AA=1, TTL=600): ptithcm-lab.vn. SOA ns1.ptithcm-lab.vn. admin.ptithcm-lab.vn. 2026123001 3600 600 604800 300
+  => ptithcm-lab.vn [SOA] -> NOERROR (3 hops): SOA ns1.ptithcm-lab.vn. admin.ptithcm-lab.vn. 2026123001 3600 600 604800 300
+
+  [Hop 1] Query api.ptithcm-lab.vn. A (RD=0) -> Root Server (.) (127.0.0.1:15300)
+           <- Referral: vn. NS ns1.vn. (Glue A: 192.0.2.53)
+  [Hop 2] Query api.ptithcm-lab.vn. A (RD=0) -> TLD Server (vn.) (127.0.0.1:15301)
+           <- Referral: ptithcm-lab.vn. NS ns1.ptithcm-lab.vn. (Glue A: 198.51.100.10)
+  [Hop 3] Query api.ptithcm-lab.vn. A (RD=0) -> Authoritative (ptithcm-lab.vn.) (127.0.0.1:15302)
+           <- Answer (AA=1, TTL=600): api.ptithcm-lab.vn. A 203.0.113.20
+  => api.ptithcm-lab.vn [A] -> NOERROR (3 hops): A 203.0.113.20
+
+  [Hop 1] Query khongtontai.ptithcm-lab.vn. A (RD=0) -> Root Server (.) (127.0.0.1:15300)
+           <- Referral: vn. NS ns1.vn. (Glue A: 192.0.2.53)
+  [Hop 2] Query khongtontai.ptithcm-lab.vn. A (RD=0) -> TLD Server (vn.) (127.0.0.1:15301)
+           <- Referral: ptithcm-lab.vn. NS ns1.ptithcm-lab.vn. (Glue A: 198.51.100.10)
+  [Hop 3] Query khongtontai.ptithcm-lab.vn. A (RD=0) -> Authoritative (ptithcm-lab.vn.) (127.0.0.1:15302)
+           <- Status: NXDOMAIN (khong co ban ghi)
+  => khongtontai.ptithcm-lab.vn [A] -> NXDOMAIN (3 hops): (khong co)
+
+================================================================
+ HOAN THANH KIEM CHUNG DNS ZONE & ITERATIVE/RECURSIVE TRACE
+================================================================

@@ -1,0 +1,15 @@
+/*
+ * INT1405 - Distributed Systems - Lecture 02
+ * Single Interface Definition Language (IDL) specification.
+ *
+ * Ca Client Stub va Server Stub deu doc cung file calc.idl nay de dong bo:
+ *   - Ten thu tuc, thu tu tham so, kieu du lieu
+ *   - Dinh danh phien ban giao dien (SHA-256 hash -> interface_id)
+ *   - Quy uoc byte order tren mang: Network Byte Order (Big-Endian, '!')
+ */
+
+interface CalcService version 1 {
+    int32  add(int32 i, int32 j);
+    int32  pack_payload(char x, float32 y, int32 z[5]);
+    string message(string sender, string text);
+}

@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+chord-dht-lab/node_modules/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

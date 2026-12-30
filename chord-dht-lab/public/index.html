@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mini-DHT — Bài Lab Nộp</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Mini-DHT: Sổ Danh Bạ Tự Sửa Lỗi</h1>
+    <p class="subtitle">INT1405 — Hệ Phân Tán — Bài Lab 02</p>
+  </header>
+
+  <section class="explain">
+    <h2>Hệ thống này làm gì? (giải thích đơn giản)</h2>
+    <p>
+      Hãy tưởng tượng đây là một <b>cuốn danh bạ điện thoại thông minh</b>,
+      được chia nhỏ ra cất giữ ở nhiều "tổng đài" (máy chủ hạ tầng) khác nhau
+      thay vì 1 cuốn duy nhất.
+    </p>
+    <ul>
+      <li>Mỗi <b>người dùng</b> (ví dụ "alice") có một <b>tên cố định</b>,
+        nhưng <b>địa chỉ (số điện thoại)</b> của họ có thể đổi bất cứ lúc nào.</li>
+      <li>Khi bạn muốn nhắn tin cho "alice", hệ thống <b>tự đi hỏi vòng qua vài
+        tổng đài</b> để tìm ra số điện thoại mới nhất của cô ấy, rồi mới gửi tin
+        trực tiếp — bạn không cần biết trước cô ấy đang ở đâu.</li>
+      <li>Nếu <b>một tổng đài bị hỏng</b>, thông tin không bị mất vì đã có
+        <b>bản sao</b> ở tổng đài bên cạnh — bạn vẫn nhắn tin được bình thường.</li>
+    </ul>
+    <p>
+      Đây chính là cách các hệ thống phân tán thật (như mạng chia sẻ file
+      ngang hàng, hoặc DNS) giải quyết bài toán: <i>"làm sao tìm và liên lạc
+      với ai đó khi địa chỉ của họ luôn thay đổi, mà không cần một trung tâm
+      duy nhất (dễ bị quá tải hoặc là điểm chết)."</i>
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>1. Các máy chủ hạ tầng (tổng đài)</h2>
+    <p class="hint">Đây là những máy chủ giữ "cuốn danh bạ" — không phải người dùng.</p>
+    <table id="ringTable">
+      <thead><tr><th>Tên</th><th>Mã số</th><th>Port</th><th>Trỏ tới (successor)</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="row">
+      <input type="number" id="addNodePort" placeholder="Port mới, vd 9005" />
+      <button onclick="addNode()">+ Thêm máy chủ hạ tầng</button>
+      <button class="secondary" id="showFingersBtn" onclick="toggleFingers()">Xem bảng tra cứu (finger table)</button>
+    </div>
+    <div id="fingersBox" class="fingers-box hidden"></div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Người dùng (đăng ký tên → địa chỉ)</h2>
+    <p class="hint">Tạo một "người dùng" mới — hệ thống sẽ tự lưu (tên → địa chỉ) vào danh bạ phân tán.</p>
+    <div class="row">
+      <input id="entityName" placeholder="Tên, vd: alice" />
+      <input type="number" id="entityPort" placeholder="Port, vd 9101" />
+      <button onclick="spawnEntity()">+ Tạo người dùng</button>
+    </div>
+    <table id="entityTable">
+      <thead><tr><th>Tên</th><th>Mã số</th><th>Port hiện tại</th><th>Đổi port</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>3. Gửi tin nhắn (tự tra cứu địa chỉ mới nhất)</h2>
+    <div class="row">
+      <input id="msgName" placeholder="Gửi tới ai? vd: alice" />
+      <input id="msgText" placeholder="Nội dung tin nhắn" />
+      <button onclick="sendMessage()">Gửi</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Nhật ký hoạt động</h2>
+    <div id="log" class="log"></div>
+  </section>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>

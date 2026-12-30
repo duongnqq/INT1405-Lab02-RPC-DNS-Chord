@@ -1,0 +1,20 @@
+; =====================================================================
+; INT1405 - Lab 02: Mo phong TLD Zone (vn.) theo chuan BIND
+; Su dung dia chi IP thu nghiem RFC 5737 (198.51.100.0/24)
+; =====================================================================
+$ORIGIN vn.
+$TTL 1800
+
+@           IN  SOA  ns1.vn. hostmaster.vn. (
+                     2026123001 ; serial
+                     3600       ; refresh
+                     900        ; retry
+                     604800     ; expire
+                     300 )      ; minimum TTL
+
+@           IN  NS   ns1.vn.
+ns1.vn.     IN  A    192.0.2.53
+
+; Uy quyen (delegation) xuong Authoritative server cua ptithcm-lab.vn.
+ptithcm-lab.vn.     IN  NS  ns1.ptithcm-lab.vn.
+ns1.ptithcm-lab.vn. IN  A   198.51.100.10

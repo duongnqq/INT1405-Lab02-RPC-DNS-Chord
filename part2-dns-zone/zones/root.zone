@@ -1,0 +1,20 @@
+; =====================================================================
+; INT1405 - Lab 02: Mo phong Root Zone (.) theo chuan BIND
+; Su dung dia chi IP thu nghiem RFC 5737 (192.0.2.0/24)
+; =====================================================================
+$ORIGIN .
+$TTL 3600
+
+@           IN  SOA  a.root-servers.net. hostmaster.root. (
+                     2026123001 ; serial
+                     3600       ; refresh
+                     900        ; retry
+                     604800     ; expire
+                     300 )      ; minimum TTL
+
+@           IN  NS   a.root-servers.net.
+a.root-servers.net. IN  A  192.0.2.1
+
+; Uy quyen (delegation) xuong TLD .vn kem Glue Record
+vn.         IN  NS   ns1.vn.
+ns1.vn.     IN  A    192.0.2.53

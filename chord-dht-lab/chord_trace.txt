@@ -1,0 +1,63 @@
+================================================================
+ BÀI LAB 02: MINI-DHT REGISTRY & MESSAGING CLIENT (CHORD)
+ Demo tự động kiểm thử toàn bộ yêu cầu đề bài
+================================================================
+
+> [BƯỚC 1 - Sockets]: Khởi động 5 node hạ tầng giao tiếp qua TCP Socket...
+  + Node infra-9001 (ID=41774) lắng nghe tại 127.0.0.1:9001
+  + Node infra-9002 (ID=25202) lắng nghe tại 127.0.0.1:9002
+  + Node infra-9003 (ID=22028) lắng nghe tại 127.0.0.1:9003
+  + Node infra-9004 (ID=9308) lắng nghe tại 127.0.0.1:9004
+  + Node infra-9005 (ID=16789) lắng nghe tại 127.0.0.1:9005
+
+  Đang chờ vòng Chord ổn định và hội tụ đủ 16 mục Finger Table (~8 giây)...
+
+> [BƯỚC 2 - Finger Table O(log N)]: Kiểm tra Finger Table của Node 9001:
+  [Mục  0] start=41775 -> trỏ tới Node ID=9308 @ port 9004
+  [Mục  1] start=41776 -> trỏ tới Node ID=9308 @ port 9004
+  [Mục  2] start=41778 -> trỏ tới Node ID=9308 @ port 9004
+  [Mục  3] start=41782 -> trỏ tới Node ID=9308 @ port 9004
+  [Mục  4] start=41790 -> trỏ tới Node ID=9308 @ port 9004
+  [Mục  5] start=41806 -> trỏ tới Node ID=9308 @ port 9004
+  [Mục  6] start=41838 -> trỏ tới Node ID=9308 @ port 9004
+  [Mục  7] start=41902 -> trỏ tới Node ID=9308 @ port 9004
+  [Mục  8] start=42030 -> trỏ tới Node ID=9308 @ port 9004
+  [Mục  9] start=42286 -> trỏ tới Node ID=9308 @ port 9004
+  [Mục 10] start=42798 -> trỏ tới Node ID=9308 @ port 9004
+  [Mục 11] start=43822 -> trỏ tới Node ID=9308 @ port 9004
+  [Mục 12] start=45870 -> trỏ tới Node ID=9308 @ port 9004
+  [Mục 13] start=49966 -> trỏ tới Node ID=9308 @ port 9004
+  [Mục 14] start=58158 -> trỏ tới Node ID=9308 @ port 9004
+  [Mục 15] start= 9006 -> trỏ tới Node ID=9308 @ port 9004
+  Successor list dự phòng: [9308@9004, 16789@9005, 22028@9003]
+
+> [BƯỚC 3 - Registry]: Tạo entity "alice" tại port 9101 và đăng ký vào DHT:
+  [OK] "alice" (ID=21035) đã đăng ký thành công sau 3 bước nhảy.
+  [OK] Node chịu trách nhiệm lưu trữ: Node ID=22028 (port 9003)
+
+> [BƯỚC 4 - Messaging Client]: Client tra cứu "alice" qua DHT và gửi tin nhắn:
+  [OK] DHT phân giải tên "alice" -> Địa chỉ: 127.0.0.1:9101 (3 bước nhảy)
+  [OK] Phản hồi từ Alice qua Socket: "alice đã nhận: "Xin chao Alice!""
+
+> [BƯỚC 5 - Relocation Transparency]: Alice đổi địa chỉ từ port 9101 sang 9201:
+  [OK] Alice đã chuyển sang port 9201 (ID=21035 giữ nguyên không đổi).
+  [OK] Đã cập nhật địa chỉ mới lên DHT sau 3 bước nhảy.
+  Client gửi tin nhắn mới cho Alice (không cần biết trước port mới):
+  [OK] DHT tra cứu "alice" -> Địa chỉ mới phát hiện: 127.0.0.1:9201 (3 bước nhảy)
+  [OK] Phản hồi từ Alice: "alice đã nhận: "Ban da chuyen nha thanh cong chua?""
+
+> [BƯỚC 6 - Fault Tolerance]: Đánh sập CHÍNH node đang giữ bản ghi "alice":
+  [X] Đã tắt node infra-9003 (ID=22028)!
+  Client tra cứu NGAY LẬP TỨC (không chờ thủ công) — dhtGet tự retry + re-resolve sang successor dự phòng:
+  [OK] DHT vẫn tra cứu thành công "alice" -> port 9201 tại node dự phòng 25202@9002 (3 bước nhảy)
+  [OK] Phản hồi từ Alice: "alice đã nhận: "He thong van chay tot sau khi node owner 9003 chet!""
+
+================================================================
+ KẾT LUẬN: HỆ THỐNG ĐÃ VƯỢT QUA TOÀN BỘ YÊU CẦU ĐỀ BÀI:
+ 1. [Sockets]: Giao tiếp TCP Socket thật giữa các node.
+ 2. [Finger Table]: Bảng định tuyến O(log N) phân giải tên phẳng.
+ 3. [Messaging Client]: Tra cứu và gửi nhận tin nhắn thành công.
+ 4. [Relocation Transparency]: Nhắn tin tới đích dù IP/port thay đổi.
+ 5. [Fault Tolerance]: Tự phục hồi và giữ dữ liệu khi node bị sập.
+================================================================
+

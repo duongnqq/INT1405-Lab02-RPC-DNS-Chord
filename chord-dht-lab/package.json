@@ -1,0 +1,17 @@
+{
+  "name": "chord-dht-lab",
+  "version": "1.0.0",
+  "description": "INT1405 Lab 02 - Mini-DHT registry va messaging client (Chord)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "cli": "node orchestrator.js",
+    "demo": "node demo.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
