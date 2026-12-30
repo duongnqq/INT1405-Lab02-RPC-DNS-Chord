@@ -82,8 +82,8 @@
 
 ### Bước 1: Clone repository
 ```bash
-git clone <URL_GIT_REPO_CUA_BAN>
-cd lab2
+git clone https://github.com/duongnqq/INT1405-Lab02-RPC-DNS-Chord.git
+cd INT1405-Lab02-RPC-DNS-Chord
 ```
 
 ### Bước 2: Chạy Phần 1 — RPC Client-Server Stub & Marshaling (Python)
