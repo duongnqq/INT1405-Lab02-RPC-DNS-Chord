@@ -120,7 +120,7 @@ Chương trình tự khởi tạo 5 node Chord giao tiếp qua TCP Socket thật
 
 ## Ảnh chụp màn hình kết quả chạy thực tế
 
-> *(Ảnh dưới đây được kết xuất trực tiếp từ output thực tế lưu trong các file `*_trace.txt` sau khi chạy 3 lệnh trên.)*
+Ảnh chụp trực tiếp từ cửa sổ PowerShell trên máy sinh viên khi chạy 3 phần của bài lab:
 
 ### 1. Phần 1 — End-to-End RPC Call Trace & Marshaling (`part1-rpc-stub/run_demo.py`)
 ![RPC Trace](screenshots/01_rpc_trace.png)
